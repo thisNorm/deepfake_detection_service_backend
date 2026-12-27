@@ -1,17 +1,14 @@
 version: 2
 updates:
-  - package-ecosystem: npm
+  - package-ecosystem: "npm"
     directory: "/"
     schedule:
-      interval: weekly
-      day: monday
-      time: "09:00"
-      timezone: Asia/Seoul
-    open-pull-requests-limit: 20
+      interval: "weekly"
+      day: "monday"
+    # 0 = 버전 업데이트 PR은 끄고, 보안 업데이트만 받는다
+    open-pull-requests-limit: 0
     groups:
-      all-dependencies:
-        patterns: ["*"]
-  - package-ecosystem: github-actions
-    directory: "/"
-    schedule:
-      interval: weekly
+      security:
+        applies-to: "security-updates"
+        patterns:
+          - "*"
